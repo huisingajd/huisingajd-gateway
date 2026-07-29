@@ -1,0 +1,24 @@
+{
+	admin off
+}
+
+:{$PORT} {
+	encode gzip
+
+	# Canonicalize "/jjapp" -> "/jjapp/" so the SPA's absolute "/jjapp/..." asset
+	# and API paths resolve correctly.
+	handle /jjapp {
+		redir /jjapp/ 308
+	}
+
+	# Strip the "/jjapp" prefix and forward everything else to the JJApp
+	# service unchanged (it still sees plain "/", "/api/...", "/assets/...").
+	handle_path /jjapp/* {
+		reverse_proxy {$JJAPP_HOST}:{$JJAPP_PORT}
+	}
+
+	# Placeholder for the future site at the domain root.
+	handle {
+		respond "huisingajd.com — coming soon. JJApp lives at /jjapp." 200
+	}
+}
