@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>huisingajd.com</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a; --surface:#141417; --surface2:#1c1c20;
+    --border:#28282d; --text:#f2f2f4; --text2:#a3a3ab; --text3:#6f6f77;
+    --accent:#6e85ff;
+    --display:'Space Grotesk',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f5f5f5;--surface:#fff;--surface2:#eeeef0;--border:#e2e2e5;
+          --text:#0a0a0b;--text2:#55555c;--text3:#8c8c93;--accent:#4f6bff}
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;
+       min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  main{width:100%;max-width:680px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,6vw,40px);letter-spacing:-.02em}
+  .tag{color:var(--text3);font-size:13px;margin-top:6px;margin-bottom:34px}
+  .apps{display:grid;gap:12px}
+  a.app{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;
+        background:var(--surface);border:1px solid var(--border);text-decoration:none;color:inherit;
+        transition:background .18s ease,border-color .18s ease,transform .12s ease}
+  a.app:hover{background:var(--surface2);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));
+              transform:translateY(-1px)}
+  /* the logos are not all square — contain keeps each one's own proportions
+     instead of stretching it to fill the tile */
+  .icon{width:52px;height:52px;flex:0 0 52px;border-radius:13px;overflow:hidden;
+        background:var(--surface2);display:flex;align-items:center;justify-content:center}
+  .icon img{width:100%;height:100%;object-fit:contain}
+  /* spans by default flow inline, which ran the name and description together
+     on one line — they need to stack */
+  .meta{min-width:0;display:block}
+  .name{display:block;font-family:var(--display);font-weight:600;font-size:16px}
+  .desc{display:block;color:var(--text2);font-size:13px;margin-top:3px;line-height:1.45}
+  .arrow{margin-inline-start:auto;color:var(--text3);flex-shrink:0}
+  footer{margin-top:30px;color:var(--text3);font-size:11px}
+</style>
+</head>
+<body>
+<main>
+  <h1>huisingajd.com</h1>
+  <div class="tag">Personal apps</div>
+
+  <div class="apps">
+    <a class="app" href="https://wfapp.huisingajd.com">
+      <span class="icon"><img src="/icons/wfapp.png" alt=""></span>
+      <span class="meta">
+        <span class="name">WFApp</span>
+        <span class="desc">Word frequency analysis and a reader for learning vocabulary across five languages.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="app" href="https://dbapp.huisingajd.com">
+      <span class="icon"><img src="/icons/dbapp.png" alt=""></span>
+      <span class="meta">
+        <span class="name">DBApp</span>
+        <span class="desc">SQLite manager for the vocabulary database.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a class="app" href="https://jjapp.huisingajd.com">
+      <span class="icon"><img src="/icons/jjapp.png" alt=""></span>
+      <span class="meta">
+        <span class="name">JJApp</span>
+        <span class="desc">Finances.</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <footer>Each app is protected by its own login.</footer>
+</main>
+</body>
+</html>

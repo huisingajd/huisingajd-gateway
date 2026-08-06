@@ -2,23 +2,56 @@
 	admin off
 }
 
-:{$PORT} {
+# ── why subdomains and not /wfapp, /dbapp ──────────────────────────────────
+# WFApp and DBApp reference their assets and API absolutely: the HTML asks for
+# "/static/favicon-32.png" and the client calls "/api/...". Behind a path prefix the
+# first page load works (handle_path strips it), but every asset and API request the
+# page then makes arrives WITHOUT the prefix, misses the route, and falls through to
+# the root handler — which is why the icons come back as HTML instead of images.
+#
+# A subdomain gives each app its own origin, so every absolute path resolves against
+# the right backend and the apps need no changes at all.
+
+# ── apps ───────────────────────────────────────────────────────────────────
+
+wfapp.huisingajd.com {
+	encode gzip
+	# WFApp guards everything with HTTP Basic (WFAPP_PASSWORD on the app service),
+	# so the credential is checked by the app, not here.
+	reverse_proxy {$WFAPP_HOST}:{$WFAPP_PORT}
+}
+
+dbapp.huisingajd.com {
+	encode gzip
+	reverse_proxy {$DBAPP_HOST}:{$DBAPP_PORT}
+}
+
+jjapp.huisingajd.com {
+	encode gzip
+	reverse_proxy {$JJAPP_HOST}:{$JJAPP_PORT}
+}
+
+# ── apex ───────────────────────────────────────────────────────────────────
+
+huisingajd.com, www.huisingajd.com {
 	encode gzip
 
-	# Canonicalize "/jjapp" -> "/jjapp/" so the SPA's absolute "/jjapp/..." asset
-	# and API paths resolve correctly.
-	handle /jjapp {
-		redir /jjapp/ 308
+	# The existing /jjapp path is kept working so nothing that already points there
+	# breaks; it simply redirects to the subdomain now.
+	handle /jjapp* {
+		redir https://jjapp.huisingajd.com{uri} 308
+	}
+	handle /dbapp* {
+		redir https://dbapp.huisingajd.com{uri} 308
+	}
+	handle /wfapp* {
+		redir https://wfapp.huisingajd.com{uri} 308
 	}
 
-	# Strip the "/jjapp" prefix and forward everything else to the JJApp
-	# service unchanged (it still sees plain "/", "/api/...", "/assets/...").
-	handle_path /jjapp/* {
-		reverse_proxy {$JJAPP_HOST}:{$JJAPP_PORT}
-	}
-
-	# Placeholder for the future site at the domain root.
+	# Landing page and its icons.
 	handle {
-		respond "huisingajd.com — coming soon. JJApp lives at /jjapp." 200
+		root * /srv/site
+		try_files {path} /index.html
+		file_server
 	}
 }
